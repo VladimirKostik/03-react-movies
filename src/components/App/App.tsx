@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { getTrendingMovies, searchMovies } from "../../services/movieService";
+import { searchMovies } from "../../services/movieService";
 import type { Movie } from "../../types/movie";
 
 import SearchBar from "../SearchBar/SearchBar";
@@ -16,33 +16,10 @@ function App() {
   const [error, setError] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
-  // загрузка популярных фильмов
-  useEffect(() => {
-    const fetchTrendingMovies = async () => {
-      try {
-        setLoading(true);
-        setError(false);
-
-        const data = await getTrendingMovies();
-
-        setMovies(data);
-      } catch {
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchTrendingMovies();
-  }, []);
-
-  // поиск фильмов
   const handleSearch = async (query: string) => {
     try {
       setLoading(true);
       setError(false);
-
-      // очистка старого поиска
       setMovies([]);
 
       const data = await searchMovies(query);
@@ -60,12 +37,10 @@ function App() {
     }
   };
 
-  // открыть модалку
   const handleSelectMovie = (movie: Movie) => {
     setSelectedMovie(movie);
   };
 
-  // закрыть модалку
   const handleCloseModal = () => {
     setSelectedMovie(null);
   };

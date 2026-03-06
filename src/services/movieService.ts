@@ -10,21 +10,18 @@ const api = axios.create({
   },
 });
 
-// популярные фильмы
-export const getTrendingMovies = async (): Promise<Movie[]> => {
-  const response = await api.get("/trending/movie/day");
-  return response.data.results;
-};
+// интерфейс ответа API
+interface MoviesResponse {
+  results: Movie[];
+}
 
 // поиск фильмов
 export const searchMovies = async (query: string): Promise<Movie[]> => {
-  const response = await api.get("/search/movie", {
+  const response = await api.get<MoviesResponse>("/search/movie", {
     params: {
-      query: query,
+      query,
     },
   });
 
   return response.data.results;
 };
-
-
